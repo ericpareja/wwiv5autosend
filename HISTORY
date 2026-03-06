@@ -1,0 +1,16 @@
+This is xenos' WWIV 5 AutoSend (xw5-autosend)
+
+HISTORY
+
+Initially, the codebase for xw5-autosend followed the pattern of my
+earlier work on xw5-lastcallers, which borrowed code from apam's
+ibol_wwiv. Since apam's code relied on some other libraries, like inih
+and OpenDoors, I followed suit. However, after starting to implement
+my version of autosend, I realized that I didn't need OpenDoors nor
+inih for the things I wanted to do.
+
+My first prototypes for this were written in Python, and those worked
+up to a certain point. There were some lower-level functions that I
+could not do in Python, but I could in C++. So after the initial
+prototyping, I started to rewrite what I had in C++. This is the
+result of my efforts.
