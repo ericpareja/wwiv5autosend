@@ -177,13 +177,15 @@ int post_message(wwiv::sdk::subboard_t x,std::string& buffer, std::string title)
 	header.set_daten(daten.to_daten_t());
 	msg.set_text(buffer);
 	wwiv::sdk::msgapi::MessageAreaOptions area_options{};
-	area_options.send_post_to_network = false ;// set this true for live posting
+	area_options.send_post_to_network = true;// set this true for live
+	                                         // posting, false for testing
+	                                         // on local
 	area_options.add_re_and_by_line = false;
 	std::filesystem::path cpath = std::filesystem::current_path();
 	chdir(WWIVPATH);
 	area->AddMessage(msg, area_options);
 	chdir(cpath.c_str());
-	//	fmt::print(buffer);
+	//	fmt::print(buffer); // DEBUG output
 	// end of post message
 	return 1;
 }
@@ -209,8 +211,9 @@ int Prototype::run(int s) {
   printf("%d subs defined.\r\n", subs.size());
   printf("Subs hosted here:\r\n");
   subs_hosted_here();
-  //  printf("SUBS: %s",subs("YELLOW").c_str());
+
   //  if (s==1) return 0;
+
   // yellowpages post
   buffer.clear();
   buffer.append(fmt::format("|#2{:=^79}|#0\r\n",""));
@@ -222,7 +225,6 @@ int Prototype::run(int s) {
 	for (const auto& n : x.nets) {
 	  if (n.host == 0 ) {
 	    if (!hosted_here) {
-	      //buffer.append(fmt::format("|#1{:-^79}|#0\r\n",""));
 	      buffer.append(fmt::format("|#2Sub name: |#3{}|#0\r\n",x.name));
 	      hosted_here = true;
 	    }
@@ -235,7 +237,7 @@ int Prototype::run(int s) {
     }
     if (hosted_here)  buffer.append(fmt::format("|#1{:-^79}|#0\r\n",""));  
   }
-  post_message(find_sub(subs,"YELLOW"),buffer,fmt::format("Subs hosted on {}",config->system_name()));
+  post_message(find_sub(subs,"YELLOW"),buffer,fmt::format("Subs hosted on {}",config->system_name())); // if YELLOW not found, it goes nowhere.
   //  fmt::print(buffer);
   // end of yellowpages		  
   
@@ -262,7 +264,7 @@ int Prototype::run(int s) {
 	  hosted_here = true;
 	  buffer.append(fmt::format("{:^105}\r\n",fmt::format("|#1Network:|#0 |#2{}|#0 |#1Sub Type:|#0 |#2{}|#0 |#1Sub Host:|#0 |#2{}|#0", networkname, n.stype, networks.networks().at(n.net_num).sysnum)));
 	  if (n.category) {
-	    buffer.append(fmt::format("{:^105}\r\n",fmt::format("|#1Flags:|#0 |#2{}|#0   |#1Category:|#0 |#2{}|#0\r\n",ExpandFlags(n.flags),n.category)));
+	    buffer.append(fmt::format("{:^105}\r\n",fmt::format("|#1Flags:|#0 |#2{}|#0   |#1Category:|#0 |#2{}|#0",ExpandFlags(n.flags),n.category)));
 	  } else {
 	    buffer.append(fmt::format("{:^85}\r\n",fmt::format("|#1Flags:|#0 |#2{}|#0",ExpandFlags(n.flags))));
 	  }
